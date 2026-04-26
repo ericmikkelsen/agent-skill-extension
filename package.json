@@ -1,6 +1,6 @@
 {
 	"name": "agent-skills",
-	"displayName": "Agent Skills for GitHub Copilot Chat",
+	"displayName": "Agent Skills (alpha) for GitHub Copilot Chat",
 	"description": "Interactive slash commands for spec-driven, test-driven, and narrative-branching development in GitHub Copilot Chat",
 	"version": "0.1.0",
 	"publisher": "agent-skills",
@@ -33,7 +33,7 @@
 			{
 				"id": "agent-skills.assistant",
 				"name": "agent-skills",
-				"fullName": "Agent Skills",
+				"fullName": "Agent Skills (alpha)",
 				"description": "Addy Osmani's agent-skills workflows: /spec, /plan, /build, /test, /review, /ship, /simplify, /story, /visualize, /rescue",
 				"isSticky": true,
 				"commands": [
@@ -91,8 +91,7 @@
 		"pretest": "npm run compile",
 		"test": "jest",
 		"vscode:prepublish": "npm run compile",
-		"package": "vsce package",
-		"skill:run": "npm run compile && node scripts/run-skill.mjs"
+		"package": "vsce package"
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx,mjs,cjs,vue,svelte,astro,css,scss,sass,less,html,svg,json,yaml,yml,md}": "prettier --write"
@@ -119,7 +118,6 @@
 	"devDependencies": {
 		"@commitlint/cli": "^19.0.0",
 		"@commitlint/config-conventional": "^19.0.0",
-		"@github/copilot-sdk": "^0.3.0",
 		"@types/jest": "^30.0.0",
 		"@types/node": "^20.0.0",
 		"@types/vscode": "^1.90.0",

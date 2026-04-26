@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 export const SYSTEM_PROMPT = `
 You are operating in visual PR communication mode. Your job is to generate a structured
@@ -84,12 +83,4 @@ Flag these issues before finishing:
 - [ ] Entire artifact fits on one screen
 `.trim();
 
-export async function handleVisualize(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleVisualize = createSkillHandler(SYSTEM_PROMPT);

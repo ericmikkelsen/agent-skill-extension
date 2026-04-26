@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 const SYSTEM_PROMPT = `
 You are operating in code simplification mode. Your job is to reduce complexity in the
@@ -64,12 +63,4 @@ Commented-out code, unused variables, unreachable branches — remove after conf
 - [ ] Code is genuinely simpler and more readable than before
 `.trim();
 
-export async function handleSimplify(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleSimplify = createSkillHandler(SYSTEM_PROMPT);

@@ -109,11 +109,11 @@ async function runPersona(
 
 export async function handleShip(
 	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
+	context: vscode.ChatContext,
 	stream: vscode.ChatResponseStream,
 	token: vscode.CancellationToken
 ): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
+	const userMessage = await buildUserMessage(request, context);
 
 	stream.markdown('## Running pre-launch review…\n\n');
 

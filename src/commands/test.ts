@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 const SYSTEM_PROMPT = `
 You are operating in test-driven development mode. Your job is to write failing tests
@@ -55,12 +54,4 @@ Write mostly unit tests. Add integration tests at component boundaries. Use E2E 
 - [ ] Test is readable and self-documenting
 `.trim();
 
-export async function handleTest(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleTest = createSkillHandler(SYSTEM_PROMPT);

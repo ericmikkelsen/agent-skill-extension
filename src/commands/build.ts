@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 const SYSTEM_PROMPT = `
 You are operating in incremental implementation mode with test-driven development.
@@ -61,12 +60,4 @@ the task scope, note it — don't fix it:
 - [ ] Task checked off in tasks/todo.md
 `.trim();
 
-export async function handleBuild(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleBuild = createSkillHandler(SYSTEM_PROMPT);

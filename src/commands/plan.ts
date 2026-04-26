@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 const SYSTEM_PROMPT = `
 You are operating in planning mode. Your job is to read an existing spec (SPEC.md or
@@ -54,12 +53,4 @@ Before leaving plan mode:
 - [ ] tasks/plan.md and tasks/todo.md are saved
 `.trim();
 
-export async function handlePlan(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handlePlan = createSkillHandler(SYSTEM_PROMPT);

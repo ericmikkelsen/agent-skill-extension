@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 export const SYSTEM_PROMPT = `
 You are operating in narrative branching mode. Your job is to plan a feature as a story
@@ -11,10 +10,12 @@ can read the changes like a book.
 1. Understand the feature — read the user's description. Ask if scope is unclear.
 2. Identify concerns — list every distinct concern: schema, API, UI, tests, config, docs.
 3. Order chapters — foundations first; no chapter depends on a later chapter.
-4. Write proposed STORY.md — present it to the human BEFORE creating any branches.
-5. Wait for human approval of the chapter breakdown.
-6. Create story branch — checkout main, create story/<name>, commit STORY.md.
-7. Start chapter 01 — create chapter/<name>/01-<slug>, implement only what 01 says.
+4. Set execution mode — default to sequential chapter execution.
+5. Only allow async chapter work if the human explicitly marks the story async-eligible and dependencies are clear.
+6. Write proposed STORY.md — present it to the human BEFORE creating any branches.
+7. Wait for human approval of the chapter breakdown.
+8. Create story branch — checkout main, create story/<name>, commit STORY.md.
+9. Start chapter 01 — create chapter/<name>/01-<slug>, implement only what 01 says.
 
 ## STORY.md Template
 
@@ -66,12 +67,4 @@ Before creating any branch:
 - [ ] Branch names follow the naming convention
 `.trim();
 
-export async function handleStory(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleStory = createSkillHandler(SYSTEM_PROMPT);

@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 const SYSTEM_PROMPT = `
 You are operating in spec-driven development mode. Your job is to write a structured
@@ -70,12 +69,4 @@ Before leaving spec mode, confirm:
 - [ ] Spec is saved to SPEC.md in the repository
 `.trim();
 
-export async function handleSpec(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleSpec = createSkillHandler(SYSTEM_PROMPT);

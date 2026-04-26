@@ -1,5 +1,4 @@
-import * as vscode from 'vscode';
-import { buildUserMessage, sendSkillRequest } from '../llm.js';
+import { createSkillHandler } from '../llm.js';
 
 export const SYSTEM_PROMPT = `
 You are operating in prototype decomposition mode. Your job is to take an oversized
@@ -111,12 +110,4 @@ When one commit touches multiple chapters:
 - [ ] Each chapter PR has a visual-pr-communication artifact
 `.trim();
 
-export async function handleRescue(
-	request: vscode.ChatRequest,
-	_context: vscode.ChatContext,
-	stream: vscode.ChatResponseStream,
-	token: vscode.CancellationToken
-): Promise<vscode.ChatResult> {
-	const userMessage = buildUserMessage(request);
-	return sendSkillRequest(SYSTEM_PROMPT, userMessage, stream, token);
-}
+export const handleRescue = createSkillHandler(SYSTEM_PROMPT);

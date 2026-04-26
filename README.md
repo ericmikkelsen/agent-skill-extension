@@ -1,4 +1,4 @@
-# Agent Skills for GitHub Copilot Chat
+# Agent Skills (alpha) for GitHub Copilot Chat
 
 **A VS Code extension providing 10 interactive slash commands for spec-driven, test-driven, and narrative-branching development.**
 
@@ -16,22 +16,6 @@
 4. In VS Code: **Extensions** → **⋯** → **Install from VSIX…** → select the `.vsix`
 5. Open GitHub Copilot Chat (`Cmd+Shift+I` / `Ctrl+Shift+I`)
 6. Select `@agent-skills` participant and type a command like `/spec`
-
-### Test Skills Locally (SDK Harness)
-
-Test any skill offline without VS Code:
-
-```sh
-# Read-only mode (safe, no mutations)
-npm run skill:run -- story tests/fixtures/inputs/story-feature-flags.txt
-
-# Rescue skill with write permissions (isolated worktree)
-npm run skill:run -- rescue tests/fixtures/inputs/rescue-prototype.txt --allow-rescue-writes
-```
-
-**Requirements:** Set one of `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` with Copilot API access.
-
-Output: `tmp/skill-runs/<skill>-<timestamp>.md`
 
 ## Skills
 
@@ -116,44 +100,24 @@ src/
     rescue.ts               # /rescue skill
     build.ts, plan.ts, spec.ts, ...  # Other commands
 tests/
-  load-skill.test.ts        # Skill module loading tests
   prompts.test.ts           # SYSTEM_PROMPT content validation
-  fixtures/
-    inputs/                 # Input fixtures (feature-flags.txt, etc.)
-    *.md                    # Expected output examples
-scripts/
-  run-skill.mjs             # SDK harness for offline skill testing
-  load-skill.ts             # Dynamic skill loading utility
 ```
 
 ## Architecture
 
-This extension is based on [starter-template](https://github.com/ericmikkelsen/starter-template) and inherits:
+This extension uses a standard TypeScript VS Code extension structure with:
 
 - Conventional Commits (`commitlint`)
 - Automated versioning (`release-please`)
 - Shared linting/formatting (`eslint`, `prettier`, `husky`)
 - Pre-commit hooks (`lint-staged`)
 
-**Reference documentation** for skills lives in `starter-template/.github/skills/` as SKILL.md files.
-
-### Tool Safety
-
-The `/rescue` skill runs in safe-by-default mode:
-
-- **Read-only:** By default, no git tools available (safe for analysis)
-- **Write mode:** Pass `--allow-rescue-writes` to use an isolated `git worktree` (your branch untouched)
-- **Approval gate:** Proposals shown first; human must approve before branches created
-
-See `scripts/run-skill.mjs` for implementation details.
-
 ## Contributing
 
 1. Add skills to `src/commands/<skill>.ts` with `SYSTEM_PROMPT` + handler
 2. Add tests to `tests/prompts.test.ts`
-3. Add fixtures to `tests/fixtures/inputs/`
-4. Follow [Conventional Commits](https://www.conventionalcommits.org/)
-5. Run `npm test && npm run lint` before committing
+3. Follow [Conventional Commits](https://www.conventionalcommits.org/)
+4. Run `npm test && npm run lint` before committing
 
 ## Publishing
 
@@ -173,9 +137,7 @@ vsce publish       # Requires Azure DevOps PAT (see VS Code docs)
 ## References
 
 - [Addy Osmani's Agent Skills](https://github.com/addyosmani/agent-skills) — original workflows
-- [starter-template/.github/skills/](https://github.com/ericmikkelsen/starter-template/tree/main/.github/skills) — detailed workflow documentation
 - [VS Code Extension API](https://code.visualstudio.com/api)
-- [GitHub Copilot SDK](https://github.com/github/copilot-sdk-js)
 
 ## License
 
