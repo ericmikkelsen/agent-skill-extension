@@ -1,29 +1,12 @@
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-build/
-out/
-out-test/
-
-# Skill run outputs (Copilot SDK harness)
-tmp/
-
-# Environment files
-.env
-.env.local
-.env.*.local
-
-# Logs
-*.log
-npm-debug.log*
-
-# Editor
-.idea/
-*.swp
-*.swo
-
-# OS
+out
+node_modules
+dist
+*.vsix
+tmp
 .DS_Store
-Thumbs.db
+*.log
+package-lock.json
+CHANGELOG.md
+.release-please-manifest.json
+release-please-config.json
+tasks/

@@ -1,20 +1,137 @@
 {
-  "name": "basic-project",
-  "version": "0.1.0",
-  "description": "Code repository starter template with conventional commits and automated versioning",
-  "private": true,
-  "scripts": {
-    "prepare": "husky",
-    "format": "prettier --write ."
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs,vue,svelte,astro,css,scss,sass,less,html,svg,json,yaml,yml,md}": "prettier --write"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^19.0.0",
-    "@commitlint/config-conventional": "^19.0.0",
-    "husky": "^9.0.0",
-    "lint-staged": "^16.4.0",
-    "prettier": "^3.8.3"
-  }
+	"name": "agent-skills",
+	"displayName": "Agent Skills for GitHub Copilot Chat",
+	"description": "Interactive slash commands for spec-driven, test-driven, and narrative-branching development in GitHub Copilot Chat",
+	"version": "0.1.0",
+	"publisher": "agent-skills",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"AI",
+		"Chat"
+	],
+	"keywords": [
+		"copilot",
+		"chat",
+		"agent",
+		"skills",
+		"tdd",
+		"spec",
+		"review",
+		"narrative-branching"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ericmikkelsen/agent-skills-extension"
+	},
+	"license": "MIT",
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"chatParticipants": [
+			{
+				"id": "agent-skills.assistant",
+				"name": "agent-skills",
+				"fullName": "Agent Skills",
+				"description": "Addy Osmani's agent-skills workflows: /spec, /plan, /build, /test, /review, /ship, /simplify, /story, /visualize, /rescue",
+				"isSticky": true,
+				"commands": [
+					{
+						"name": "spec",
+						"description": "Start spec-driven development — write a structured specification before any code"
+					},
+					{
+						"name": "plan",
+						"description": "Break a spec into small, ordered tasks with acceptance criteria"
+					},
+					{
+						"name": "build",
+						"description": "Implement the next pending task — RED→GREEN→commit using TDD"
+					},
+					{
+						"name": "test",
+						"description": "Run the TDD cycle for new features, or the Prove-It pattern for bug fixes"
+					},
+					{
+						"name": "review",
+						"description": "Five-axis code review: correctness, readability, architecture, security, performance"
+					},
+					{
+						"name": "ship",
+						"description": "Pre-launch checklist with code, security, and test review → GO/NO-GO decision"
+					},
+					{
+						"name": "simplify",
+						"description": "Reduce code complexity without changing behavior — one change at a time with test verification"
+					},
+					{
+						"name": "story",
+						"description": "Plan a feature as a story with sequenced chapter branches — structured for human reviewers"
+					},
+					{
+						"name": "visualize",
+						"description": "Generate a Mermaid change map and before/after narrative for a PR — written for junior developers"
+					},
+					{
+						"name": "rescue",
+						"description": "Decompose an oversized prototype branch into a story with reviewable chapter branches"
+					}
+				]
+			}
+		]
+	},
+	"scripts": {
+		"prepare": "husky",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"build": "npm run compile",
+		"lint": "eslint src --ext ts",
+		"format": "prettier --write .",
+		"pretest": "npm run compile",
+		"test": "jest",
+		"vscode:prepublish": "npm run compile",
+		"package": "vsce package",
+		"skill:run": "npm run compile && node scripts/run-skill.mjs"
+	},
+	"lint-staged": {
+		"*.{js,jsx,ts,tsx,mjs,cjs,vue,svelte,astro,css,scss,sass,less,html,svg,json,yaml,yml,md}": "prettier --write"
+	},
+	"jest": {
+		"preset": "ts-jest",
+		"testEnvironment": "node",
+		"transform": {
+			"^.+\\.tsx?$": [
+				"ts-jest",
+				{
+					"tsconfig": "tsconfig.test.json"
+				}
+			]
+		},
+		"testMatch": [
+			"**/tests/**/*.test.ts"
+		],
+		"moduleNameMapper": {
+			"^vscode$": "<rootDir>/tests/__mocks__/vscode.ts",
+			"^(\\.{1,2}/.*)\\.js$": "$1"
+		}
+	},
+	"devDependencies": {
+		"@commitlint/cli": "^19.0.0",
+		"@commitlint/config-conventional": "^19.0.0",
+		"@github/copilot-sdk": "^0.3.0",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.90.0",
+		"@typescript-eslint/eslint-plugin": "^7.0.0",
+		"@typescript-eslint/parser": "^7.0.0",
+		"@vscode/vsce": "^3.0.0",
+		"eslint": "^8.0.0",
+		"husky": "^9.0.0",
+		"jest": "^30.3.0",
+		"lint-staged": "^16.4.0",
+		"prettier": "^3.8.3",
+		"ts-jest": "^29.4.9",
+		"typescript": "^5.4.0"
+	}
 }
